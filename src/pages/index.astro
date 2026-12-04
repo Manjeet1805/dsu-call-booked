@@ -121,24 +121,21 @@ import dsuLogo from '../images/dsu-logo.png';
       </div>
     </section>
 
-    <!-- Manjeet Video Section -->
-    <section class="video-section reveal" style="--d:.1s">
+    <!-- Manjeet Journey Section -->
+    <section class="journey-section reveal" style="--d:.1s">
       <div class="step-label center"><span class="num">03</span> Get to know Manjeet</div>
-      <h2 class="section-heading">Learn more about Manjeet and <em>his journey</em></h2>
-      <div class="frame">
-        <div class="player" id="manjeetPlayer">
-          <video id="manjeetVideo" preload="metadata" playsinline
-            poster="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/thumbnail-documentation.webp"
-            style="width:100%; height:100%; object-fit:cover;">
-            <source src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/manjeet_documentation.mp4" type="video/mp4" />
-          </video>
-          <div class="play-overlay" id="manjeetOverlay">
-            <span class="play-circle">
-              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            </span>
-            <span class="play-text">Play with sound</span>
-          </div>
+      <h2 class="section-heading">More Than Business – Manjeet's <em>Life Story</em></h2>
+      <div class="journey-grid">
+        <div class="journey-text">
+          <p>A documentary team travelled with Manjeet across Germany, India and Dubai to capture his life beyond social media, including his background, challenges and personal development.</p>
+          <p>Watch his story, already seen by hundreds of thousands.</p>
         </div>
+        <a href="https://www.youtube.com/watch?v=TTSx2nu5FRk&t=75s" target="_blank" rel="noopener noreferrer" class="journey-thumb">
+          <img src="/docu_thumbnail.JPG" alt="Manjeet's Journey – Watch on YouTube" loading="lazy" />
+          <span class="thumb-play">
+            <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -382,6 +379,30 @@ import dsuLogo from '../images/dsu-logo.png';
 
   .hint { margin-top: 16px; color: var(--muted); font-size: 14px; letter-spacing: .04em }
 
+  /* ========== JOURNEY SECTION ========== */
+  .journey-section { max-width: 920px; margin: 90px auto 0; text-align: center }
+  .journey-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    align-items: center; text-align: left; margin-top: 10px;
+  }
+  .journey-text { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.75) }
+  .journey-text p + p { margin-top: 14px }
+  .journey-thumb {
+    position: relative; display: block; border-radius: var(--radius);
+    overflow: hidden; aspect-ratio: 16/9;
+    box-shadow: 0 20px 60px -15px rgba(0,0,0,.7);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .journey-thumb:hover { transform: scale(1.03); box-shadow: 0 24px 70px -12px rgba(0,0,0,.8) }
+  .journey-thumb img { width: 100%; height: 100%; object-fit: cover; display: block }
+  .thumb-play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.35); color: #fff; transition: background .3s;
+  }
+  .thumb-play svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); transition: transform .25s }
+  .journey-thumb:hover .thumb-play { background: rgba(0,0,0,.2) }
+  .journey-thumb:hover .thumb-play svg { transform: scale(1.15) }
+
   /* ========== YT SECTION ========== */
   .yt-section { max-width: 920px; margin: 100px auto 0; text-align: center }
 
@@ -407,6 +428,8 @@ import dsuLogo from '../images/dsu-logo.png';
     .btn { width: 100%; font-size: 16px; padding: 15px 18px }
     .steps { margin-top: 48px }
     .video-section { margin-top: 64px }
+    .journey-section { margin-top: 64px }
+    .journey-grid { grid-template-columns: 1fr; gap: 24px }
     .yt-section, .cta-section { margin-top: 72px }
   }
 
@@ -531,7 +554,6 @@ import dsuLogo from '../images/dsu-logo.png';
 
   setupPlayer('videoOverlay', 'heroVideo');
   setupPlayer('invitationOverlay', 'invitationVideo');
-  setupPlayer('manjeetOverlay', 'manjeetVideo');
 
   // ============================================================
   // Scroll effects: progress bar, reveal on scroll
