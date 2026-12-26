@@ -43,6 +43,20 @@ import dsuLogo from '../images/dsu-logo.png';
         </div>
       </div>
 
+      <!-- Countdown Timer -->
+      <div id="countdownWrap" class="countdown-wrap reveal" style="display:none;--d:.55s">
+        <div class="countdown-label">Your call is in</div>
+        <div class="countdown" id="countdown">
+          <div class="cd-unit"><span id="cdDays">0</span><small>Days</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdHours">0</span><small>Hours</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdMins">0</span><small>Min</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdSecs">0</span><small>Sec</small></div>
+        </div>
+      </div>
+
       <!-- Calendar Buttons -->
       <div class="cal-buttons reveal" style="--d:.6s">
         <a id="googleCalBtn" href="#" class="btn btn-primary btn-magnetic" target="_blank" rel="noopener noreferrer">
@@ -78,25 +92,65 @@ import dsuLogo from '../images/dsu-logo.png';
       <p class="hint">Sound on. Watch before your call.</p>
     </section>
 
-    <!-- Steps -->
-    <section class="steps" aria-label="What to expect">
-      <div class="step-label center reveal" style="--d:0s"><span class="num">Next</span> What to expect</div>
-      <div class="steps-grid">
-        <div class="card reveal" style="--d:0s">
-          <div class="card-icon"><img src="/icon_1.webp" alt="" width="72" height="72" /></div>
-          <h3>Check Your Inbox</h3>
-          <p>You'll receive a confirmation email with all the details and a link to join the call.</p>
-        </div>
-        <div class="card reveal" style="--d:.12s">
-          <div class="card-icon"><img src="/icon_2.webp" alt="" width="72" height="72" /></div>
-          <h3>Prepare Your Questions</h3>
-          <p>Think about your goals and what you want to achieve. We'll answer all your questions.</p>
-        </div>
-        <div class="card reveal" style="--d:.24s">
-          <div class="card-icon"><img src="/icon_3.webp" alt="" width="72" height="72" /></div>
-          <h3>Join the Call on Time</h3>
-          <p>Be on time and make sure you're in a quiet place with a stable internet connection.</p>
-        </div>
+    <!-- Pre-Call Checklist -->
+    <section class="checklist-section" aria-label="Pre-call checklist">
+      <div class="step-label center reveal" style="--d:0s"><span class="num">Your Prep</span> Before your call</div>
+      <h2 class="section-heading reveal" style="--d:.05s">Complete Your <em>Checklist</em></h2>
+      <div class="checklist reveal" style="--d:.1s" id="checklist">
+        <label class="check-item" data-key="inbox">
+          <input type="checkbox" />
+          <span class="check-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span class="check-text">
+            <strong>Check your inbox</strong>
+            <small>Confirmation email with call link has been sent.</small>
+          </span>
+        </label>
+        <label class="check-item" data-key="video1">
+          <input type="checkbox" />
+          <span class="check-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span class="check-text">
+            <strong>Watch the thank-you video</strong>
+            <small>Know what to expect on the call.</small>
+          </span>
+        </label>
+        <label class="check-item" data-key="video2">
+          <input type="checkbox" />
+          <span class="check-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span class="check-text">
+            <strong>Watch Manjeet's invitation video</strong>
+            <small>Essential viewing before the conversation.</small>
+          </span>
+        </label>
+        <label class="check-item" data-key="calendar">
+          <input type="checkbox" />
+          <span class="check-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span class="check-text">
+            <strong>Add call to your calendar</strong>
+            <small>So you don't miss it — Google or Apple calendar above.</small>
+          </span>
+        </label>
+        <label class="check-item" data-key="questions">
+          <input type="checkbox" />
+          <span class="check-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span class="check-text">
+            <strong>Prepare your questions</strong>
+            <small>Think about your goals and what you want to achieve.</small>
+          </span>
+        </label>
+      </div>
+      <div class="check-progress reveal" style="--d:.15s">
+        <div class="check-bar"><div class="check-fill" id="checkFill"></div></div>
+        <span class="check-count" id="checkCount">0 / 5 completed</span>
       </div>
     </section>
 
@@ -304,33 +358,52 @@ import dsuLogo from '../images/dsu-logo.png';
     background: #fff; color: #000; font-weight: 600; font-size: 12px; letter-spacing: .04em;
   }
 
-  /* ========== STEPS ========== */
-  .steps { max-width: 920px; margin: 60px auto 0; text-align: center }
-  .steps-grid {
-    display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 24px;
+  /* ========== COUNTDOWN ========== */
+  .countdown-wrap { max-width: 420px; margin: 24px auto 0; text-align: center }
+  .countdown-label { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 10px }
+  .countdown {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
-  @media (min-width: 800px) { .steps-grid { grid-template-columns: repeat(3, 1fr) } }
+  .cd-unit {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    min-width: 56px; padding: 10px 8px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cd-unit span { font-size: 26px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums }
+  .cd-unit small { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+  .cd-sep { font-size: 22px; font-weight: 600; color: rgba(255,255,255,.25); padding: 0 2px }
 
-  .card {
-    position: relative; overflow: hidden; padding: 28px 24px 30px;
-    border: 1px solid var(--line); background: #0b0b0b; border-radius: 18px;
-    text-align: center;
-    transition: border-color .3s, transform .4s cubic-bezier(.2,.7,.2,1);
+  /* ========== CHECKLIST ========== */
+  .checklist-section { max-width: 560px; margin: 70px auto 0; text-align: center }
+  .checklist { display: flex; flex-direction: column; gap: 0; text-align: left }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+    cursor: pointer; transition: opacity .2s;
   }
-  .card::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 0%), rgba(255,255,255,.14), transparent 65%);
-    opacity: 0; transition: opacity .3s; pointer-events: none;
+  .check-item:last-of-type { border-bottom: none }
+  .check-item input { position: absolute; opacity: 0; pointer-events: none }
+  .check-box {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    border: 1.5px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .25s ease; margin-top: 1px;
   }
-  .card:hover { border-color: rgba(255,255,255,.4) }
-  .card:hover::before { opacity: 1 }
-  .card-icon { margin: 0 auto 16px; width: 72px; height: 72px }
-  .card-icon img {
-    width: 100%; height: 100%; object-fit: contain;
-    filter: drop-shadow(0 6px 16px rgba(0,0,0,.4));
+  .check-box svg { opacity: 0; transform: scale(.6); transition: all .25s ease; color: #000 }
+  .check-item input:checked ~ .check-box {
+    background: #fff; border-color: #fff;
   }
-  .card h3 { font-size: 18px; font-weight: 500; margin-bottom: 6px }
-  .card p { font-size: 15px; color: var(--muted); line-height: 1.55 }
+  .check-item input:checked ~ .check-box svg { opacity: 1; transform: scale(1) }
+  .check-item input:checked ~ .check-text strong { text-decoration: line-through; color: rgba(255,255,255,.4) }
+  .check-item input:checked ~ .check-text small { color: rgba(255,255,255,.25) }
+  .check-text { display: flex; flex-direction: column; gap: 2px }
+  .check-text strong { font-size: 15px; font-weight: 600; transition: color .2s }
+  .check-text small { font-size: 13px; color: var(--muted); line-height: 1.4 }
+  .check-progress { margin-top: 20px; display: flex; align-items: center; gap: 12px }
+  .check-bar { flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden }
+  .check-fill { height: 100%; width: 0%; background: #fff; border-radius: 999px; transition: width .4s ease }
+  .check-count { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 110px; text-align: right }
 
   /* ========== SECTION HEADINGS ========== */
   .section-heading {
@@ -426,7 +499,9 @@ import dsuLogo from '../images/dsu-logo.png';
     .hero { padding-top: 24px }
     .play-circle { width: 74px; height: 74px }
     .btn { width: 100%; font-size: 16px; padding: 15px 18px }
-    .steps { margin-top: 48px }
+    .checklist-section { margin-top: 48px }
+    .cd-unit { min-width: 48px; padding: 8px 6px }
+    .cd-unit span { font-size: 22px }
     .video-section { margin-top: 64px }
     .journey-section { margin-top: 64px }
     .journey-grid { grid-template-columns: 1fr; gap: 24px }
@@ -597,16 +672,6 @@ import dsuLogo from '../images/dsu-logo.png';
       });
     }, { passive: true });
 
-    // Card glow
-    document.querySelectorAll('.card').forEach((card) => {
-      card.addEventListener('pointermove', (e: Event) => {
-        const me = e as PointerEvent;
-        const r = (card as HTMLElement).getBoundingClientRect();
-        (card as HTMLElement).style.setProperty('--cx', (me.clientX - r.left) + 'px');
-        (card as HTMLElement).style.setProperty('--cy', (me.clientY - r.top) + 'px');
-      });
-    });
-
     // Magnetic buttons
     document.querySelectorAll('.btn-magnetic').forEach((b) => {
       b.addEventListener('pointermove', (e: Event) => {
@@ -619,6 +684,69 @@ import dsuLogo from '../images/dsu-logo.png';
       b.addEventListener('pointerleave', () => { (b as HTMLElement).style.transform = ''; });
     });
   }
+
+  // ============================================================
+  // Countdown Timer
+  // ============================================================
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const startRaw = params.get('event_start_time');
+    if (!startRaw) return;
+
+    const target = new Date(startRaw).getTime();
+    if (isNaN(target)) return;
+
+    const wrap = document.getElementById('countdownWrap');
+    const daysEl = document.getElementById('cdDays');
+    const hoursEl = document.getElementById('cdHours');
+    const minsEl = document.getElementById('cdMins');
+    const secsEl = document.getElementById('cdSecs');
+    if (!wrap || !daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        daysEl!.textContent = '0';
+        hoursEl!.textContent = '0';
+        minsEl!.textContent = '0';
+        secsEl!.textContent = '0';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      daysEl!.textContent = String(d);
+      hoursEl!.textContent = String(h).padStart(2, '0');
+      minsEl!.textContent = String(m).padStart(2, '0');
+      secsEl!.textContent = String(s).padStart(2, '0');
+    }
+
+    tick();
+    wrap.style.display = '';
+    setInterval(tick, 1000);
+  })();
+
+  // ============================================================
+  // Interactive Checklist
+  // ============================================================
+  (function () {
+    const items = document.querySelectorAll('#checklist .check-item input');
+    const fill = document.getElementById('checkFill');
+    const countEl = document.getElementById('checkCount');
+    if (!items.length || !fill || !countEl) return;
+
+    function update() {
+      let done = 0;
+      items.forEach((cb) => { if ((cb as HTMLInputElement).checked) done++; });
+      const pct = Math.round((done / items.length) * 100);
+      fill.style.width = pct + '%';
+      countEl.textContent = done + ' / ' + items.length + ' completed';
+    }
+
+    items.forEach((cb) => cb.addEventListener('change', update));
+    update();
+  })();
 </script>
 
 <script is:inline>
